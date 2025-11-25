@@ -108,6 +108,7 @@ public class Trie {
             result[index]=prefix;
             index++;
         }
+        // обходим детей от а до я, слова собираются в алфавитном порядке
         for (int i=0; i<32; i++) {
             if (node.children[i]!=null) {
                 char c= (char)('а'+i);
@@ -175,13 +176,13 @@ public class Trie {
             String mark=node.word_end ? " *" : "";
             System.out.println(prefix + "└── " + symbol + mark);
         }
-
+        // считаем детей, чтобы правильно рисовать ветки (| или пробел)
         int child_count=0;
         for (int i=0; i<32; i++) {
             if (node.children[i]!=null) child_count++;
         }
         if (child_count==0) return;
-
+        // Cобираем индексы не пустых детей, чтобы знать порядок вывода
         int[] kids=new int[child_count];
         int idx=0;
         for (int i=0; i<32; i++) {
@@ -192,6 +193,7 @@ public class Trie {
 
         for (int i=0; i<child_count; i++) {
             int child_index=kids[i];
+            // Последний ребенок должен быть без |  в отступе
             boolean last=(i ==child_count-1);
             String child_prefix=prefix+(last ? "    " : "│   ");
             char ch=(char)('а'+child_index);
